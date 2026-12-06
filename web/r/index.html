@@ -55,6 +55,9 @@
   .aviso { background:#FCEBD8; color:#7a4207; border-radius:14px; padding:12px; font-size:14px; margin-top:12px; display:none; }
   .fuente { font-size: 12px; color: var(--gris); margin-top: 18px; line-height:1.5; }
   .fuente a { color: var(--gris); }
+  /* Vista desde dentro de la app (?app=1): sin la marca ni el botón de abrir la app */
+  body.en-app .marca, body.en-app #abrir, body.en-app #abrir + .nota, body.en-app #sinApp { display: none !important; }
+  body.en-app h1 { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -118,6 +121,8 @@ function andando(r) {
 const $ = (x) => document.getElementById(x);
 const parametros = new URLSearchParams(location.search);
 const id = Number(parametros.get('id'));
+const enLaApp = parametros.get('app') === '1';
+if (enLaApp) document.body.classList.add('en-app');
 // Colores de lo empinado (igual que en la app): llano, suave, empinado, muy empinado.
 const COLORES_PENDIENTE = ['#2E7D32', '#9E9D24', '#F57C00', '#D32F2F'];
 const VELOCIDADES = [60, 120, 300, 600];
@@ -202,7 +207,8 @@ function prepararRecorrido(r, lineas) {
     fitBoundsOptions: { padding: 40 },
     pitch: 0,
     maxPitch: 80,
-    cooperativeGestures: true,
+    // En la web, mover el mapa con dos dedos (con uno se baja por la página); en la app, con uno.
+    cooperativeGestures: !enLaApp,
   });
   mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
   // Si el relieve no carga, el mapa se ve plano (pero se ve).
