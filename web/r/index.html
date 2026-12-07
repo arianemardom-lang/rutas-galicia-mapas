@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Que los buscadores (Google…) no la muestren: solo la ve quien recibe el enlace -->
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Ruta · Rutas Galicia</title>
-<meta name="description" content="Ruta de senderismo, trail y running en Galicia en la app Rutas Galicia.">
+<title>Ruta · riiño</title>
+<meta name="description" content="Ruta de senderismo, trail y running en Galicia en la app riiño.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -62,7 +62,7 @@
 </head>
 <body>
 <main>
-  <div class="marca"><span class="insignia">⛰</span> Rutas Galicia</div>
+  <div class="marca"><span class="insignia">⛰</span> riiño</div>
   <h1 id="nombre">Cargando la ruta…</h1>
   <p class="lugar" id="lugar"></p>
   <div class="tarjeta" id="tarjeta" hidden>
@@ -93,10 +93,10 @@
     <p class="nota" style="text-align:left">Recorrido virtual al paso de una persona andando (más despacio en las
       cuestas). Toca la gráfica para ir a ese punto.</p>
   </div>
-  <a class="boton" id="abrir" href="#">Abrir en la app Rutas Galicia</a>
+  <a class="boton" id="abrir" href="#">Abrir en la app riiño</a>
   <p class="nota">Con la app la puedes seguir sin cobertura, ver el tiempo y pasarla a tu reloj.</p>
   <div class="aviso" id="sinApp">
-    Parece que no tienes la app instalada. Rutas Galicia todavía no está en las tiendas de
+    Parece que no tienes la app instalada. riiño todavía no está en las tiendas de
     aplicaciones: pronto podrás descargarla.
   </div>
   <p class="fuente" id="fuente"></p>
@@ -362,7 +362,7 @@ fetch('../catalogo.json')
     const r = catalogo.rutas.find((x) => x.id === id);
     if (!r) { document.getElementById('nombre').textContent = 'No se ha encontrado esta ruta'; return; }
     const nombre = r.ref && !r.nombre.includes(r.ref) ? `${r.nombre} (${r.ref})` : r.nombre;
-    document.title = `${nombre} · Rutas Galicia`;
+    document.title = `${nombre} · riiño`;
     document.getElementById('nombre').textContent = nombre;
     document.getElementById('lugar').textContent = r.concellos.slice(0, 3).join(' · ');
     document.getElementById('km').textContent = km(r.distanciaKm);

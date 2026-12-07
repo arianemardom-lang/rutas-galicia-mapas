@@ -6,7 +6,7 @@
 <!-- Privado: los buscadores no la muestran; solo la ve quien recibe el enlace -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Actividad · Rutas Galicia</title>
+<title>Actividad · riiño</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -56,7 +56,7 @@
 </head>
 <body>
 <main>
-  <div class="marca"><span class="insignia">⛰</span> Rutas Galicia</div>
+  <div class="marca"><span class="insignia">⛰</span> riiño</div>
   <h1 id="nombre">Cargando la actividad…</h1>
   <p class="fecha" id="fecha"></p>
   <div id="contenido" hidden>
@@ -83,7 +83,7 @@
       los primeros ni los últimos 200 m del recorrido.</p>
     <p class="fuente">Mapa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> ·
       Relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Mapzen, AWS Open Data) ·
-      Hecho con Rutas Galicia.</p>
+      Hecho con riiño.</p>
   </div>
 </main>
 <script>
@@ -115,7 +115,7 @@ function mostrar(a) {
   if (!P || P.length < 2) return fallo('Esta actividad no tiene recorrido');
   const andando = a.tipo === 'senderismo';
   const tipos = { senderismo: 'Senderismo', trail: 'Trail', running: 'Running' };
-  document.title = `${a.nombre || 'Actividad'} · Rutas Galicia`;
+  document.title = `${a.nombre || 'Actividad'} · riiño`;
   $('nombre').textContent = a.nombre || tipos[a.tipo] || 'Actividad';
   if (a.fecha) $('fecha').textContent = [tipos[a.tipo], new Date(a.fecha).toLocaleDateString('es-ES',
     { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).join(' · ');
